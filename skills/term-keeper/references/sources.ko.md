@@ -31,7 +31,7 @@
 
 ## 원본
 
-`domain-glossary`는 [mattpocock/skills](https://github.com/mattpocock/skills)(MIT, `bbadaa6`)의 `domain-modeling`을 다시 설계한 것이다.
+`term-keeper`는 [mattpocock/skills](https://github.com/mattpocock/skills)(MIT, `bbadaa6`)의 `domain-modeling`을 다시 설계한 것이다.
 
 - 남긴 것: `GLOSSARY.md`와 `GLOSSARY-MAP.md`, `_Avoid_`가 있는 항목 형식, 정의 안의 관계, 용어집과 대조하기, 경계 사례, 용어집 밖에 두는 결정.
 - 바꾼 것은 일곱 가지다.
@@ -46,6 +46,6 @@
 
 ## 함께 쓰는 스킬
 
-- 이 저장소의 [grill-plan](../../grill-plan/SKILL.ko.md): 이 말을 쓰는 결정을 정한다.
-- 이 저장소의 [grill-with-glossary](../../grill-with-glossary/SKILL.ko.md): 둘을 한 세션에서 함께 돌린다.
+- 이 저장소의 [poke-holes](../../poke-holes/SKILL.ko.md): 이 말을 쓰는 결정을 정한다.
+- 이 저장소의 [poke-holes-with-terms](../../poke-holes-with-terms/SKILL.ko.md): 둘을 한 세션에서 함께 돌린다.
 - [architecture-decisions](https://github.com/robfold/architecture-decisions): `$write-adr`이 되돌리기 비싼 결정의 전체 기록을 쓴다.

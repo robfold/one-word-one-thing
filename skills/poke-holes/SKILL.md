@@ -1,9 +1,9 @@
 ---
-name: grill-plan
+name: poke-holes
 description: Stress-test a plan that is already clear. Find the decisions it leaves open, order them by what depends on what, and settle them with the user one question at a time, each with a recommended answer, its evidence, and what it gives up. Use when the user says "grill me", "poke holes in this", "stress-test this plan", or "what am I missing", or before building from a plan that still has open choices. Korean triggers "계획 검증해", "구멍 찾아줘", "질문으로 털어봐", "그릴해". For a fuzzy request whose intent is not yet clear, use intent-interview.
 ---
 
-# Grill Plan
+# Poke Holes
 
 A clear plan still hides open decisions. Find them, settle them with the user one at a time in the order they depend on each other, and build nothing until the user confirms the list.
 
@@ -51,7 +51,7 @@ Read the list back and ask the user to confirm it. Then write it where the next 
 - **Options cover the space and do not overlap.** A missing option, or two that overlap, make the choice meaningless.
 - **"You decide" is not the user's answer.** Record the range and your choice under **range**.
 - **The latest words win.** A correction or "stop" beats every earlier answer.
-- **Grilling settles decisions. It approves nothing else.** Building, deploying, and messaging other people keep their own approvals.
+- **Poking holes settles decisions. It approves nothing else.** Building, deploying, and messaging other people keep their own approvals.
 
 ## Sources
 

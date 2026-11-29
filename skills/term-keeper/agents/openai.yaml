@@ -1,0 +1,4 @@
+interface:
+  display_name: "Term Keeper"
+  short_description: "Keep a project's shared language in GLOSSARY.md"
+  default_prompt: "Use $term-keeper to challenge the terms in this discussion against GLOSSARY.md and update it as each term is settled."

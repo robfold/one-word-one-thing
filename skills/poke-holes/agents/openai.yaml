@@ -1,0 +1,4 @@
+interface:
+  display_name: "Poke Holes"
+  short_description: "Stress-test a clear plan one decision at a time"
+  default_prompt: "Use $poke-holes to find the open decisions in this plan and settle them with me one question at a time, with a recommended answer, its evidence, and what it gives up on each."

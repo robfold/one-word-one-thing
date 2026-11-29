@@ -1,6 +1,0 @@
-interface:
-  display_name: "Grill with Glossary"
-  short_description: "Grill a plan and update its glossary as you go"
-  default_prompt: "Use $grill-with-glossary to settle the open decisions in this plan one at a time and update GLOSSARY.md as each term is settled."
-policy:
-  allow_implicit_invocation: false

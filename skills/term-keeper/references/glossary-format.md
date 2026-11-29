@@ -1,6 +1,6 @@
 # Glossary format
 
-Use this file with `domain-glossary` steps 1, 2, and 6. It defines the files, the entry format, and the rules for one or several contexts.
+Use this file with `term-keeper` steps 1, 2, and 6. It defines the files, the entry format, and the rules for one or several contexts.
 
 ## Files
 

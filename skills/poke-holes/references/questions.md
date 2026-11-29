@@ -1,6 +1,6 @@
 # Questions and answers
 
-Use this file with `grill-plan` steps 3 and 4. It defines the question format, who settles what, and how each kind of answer is recorded.
+Use this file with `poke-holes` steps 3 and 4. It defines the question format, who settles what, and how each kind of answer is recorded.
 
 ## Question format
 
@@ -46,4 +46,4 @@ If a fact lookup takes long, mark the decisions that depend on it as waiting and
 | "You decide" | The range you were given and the value you chose (**range**). Do not record it as the user's answer. |
 | "I don't know" | The decision stays **open**. Every decision that depends on it stays off the frontier. |
 | A new fact | Move it to confirmed facts, and check which recommendations it changes. |
-| An answer that shows the intent is unclear | Stop grilling, say so, and switch to `$intent-interview`. |
+| An answer that shows the intent is unclear | Stop poking holes, say so, and switch to `$intent-interview`. |

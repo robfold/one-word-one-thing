@@ -1,0 +1,6 @@
+interface:
+  display_name: "Poke Holes with Terms"
+  short_description: "Poke holes in a plan and update its glossary as you go"
+  default_prompt: "Use $poke-holes-with-terms to settle the open decisions in this plan one at a time and update GLOSSARY.md as each term is settled."
+policy:
+  allow_implicit_invocation: false

@@ -1,6 +1,6 @@
 # Edge-case scenarios
 
-Use this file with `domain-glossary` step 3. It shows how to test a term out loud, how to build a scenario that forces a choice, and where behaviour goes.
+Use this file with `term-keeper` step 3. It shows how to test a term out loud, how to build a scenario that forces a choice, and where behaviour goes.
 
 ## Say it out loud
 

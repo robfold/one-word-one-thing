@@ -1,4 +1,4 @@
-# Grill with Glossary (한국어)
+# Poke Holes with Terms (한국어)
 
 에이전트가 읽는 정본은 [SKILL.md](SKILL.md)다. 이 파일은 같은 내용을 사람이 읽도록 옮긴 것이다.
 
@@ -14,11 +14,11 @@
 
 ### 1. 두 스킬을 불러온다
 
-이 저장소의 `grill-plan`과 `domain-glossary`를 참고 문서까지 읽는다.
+이 저장소의 `poke-holes`와 `term-keeper`를 참고 문서까지 읽는다.
 
 ### 2. 읽고 용어집을 찾는다
 
-`grill-plan` 1단계를 돌린다. `domain-glossary` 1단계로 용어집도 찾는다. 계획에서 용어집과 어긋나는 용어, 용어집에 없는 용어, 두 뜻으로 쓰는 용어를 모두 적는다.
+`poke-holes` 1단계를 돌린다. `term-keeper` 1단계로 용어집도 찾는다. 계획에서 용어집과 어긋나는 용어, 용어집에 없는 용어, 두 뜻으로 쓰는 용어를 모두 적는다.
 
 ### 3. 용어를 나무에 넣는다
 
@@ -30,7 +30,7 @@
 
 ### 5. 두 목록을 쓰고 읽어 준다
 
-세 가지를 읽어 준다. 결정 목록(**user**, **range**, **open**), 출처를 붙인 용어집 추가·수정 항목, 새 말이 요구하는 코드 이름 바꾸기 목록이다. 되돌리기 어려운 결정은 `$write-adr`이 설치돼 있으면 그쪽에, 없으면 `domain-glossary`의 초안에 넘긴다.
+세 가지를 읽어 준다. 결정 목록(**user**, **range**, **open**), 출처를 붙인 용어집 추가·수정 항목, 새 말이 요구하는 코드 이름 바꾸기 목록이다. 되돌리기 어려운 결정은 `$write-adr`이 설치돼 있으면 그쪽에, 없으면 `term-keeper`의 초안에 넘긴다.
 
 ## 어떤 규모에서도 지키는 규칙
 
@@ -41,4 +41,4 @@
 
 ## 출처
 
-이 스킬은 자기 규칙을 더하지 않는다. [grill-plan 출처](../grill-plan/references/sources.md)와 [domain-glossary 출처](../domain-glossary/references/sources.md)가 이 스킬도 다룬다.
+이 스킬은 자기 규칙을 더하지 않는다. [poke-holes 출처](../poke-holes/references/sources.md)와 [term-keeper 출처](../term-keeper/references/sources.md)가 이 스킬도 다룬다.
