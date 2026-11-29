@@ -1,0 +1,4 @@
+interface:
+  display_name: "Domain Glossary"
+  short_description: "Keep a project's shared language in GLOSSARY.md"
+  default_prompt: "Use $domain-glossary to challenge the terms in this discussion against GLOSSARY.md and update it as each term is settled."
