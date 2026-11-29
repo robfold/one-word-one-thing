@@ -23,7 +23,7 @@ The others were set in advance, for a stated reason:
 
 ## Reading
 
-These sections were read on O'Reilly Learning for this skill. The book is about architecture decisions made by people. Applying it to an agent that grills a plan is this skill's own reading; the authors do not make that claim.
+These sections were read on O'Reilly Learning for this skill. The book is about architecture decisions made by people. Applying it to an agent that pokes holes in a plan is this skill's own reading; the authors do not make that claim.
 
 | Source | Sections read | Where it shows up here |
 |---|---|---|
@@ -32,7 +32,7 @@ These sections were read on O'Reilly Learning for this skill. The book is about 
 
 ## Upstream
 
-`grill-plan` is a redesign of `grilling` from [mattpocock/skills](https://github.com/mattpocock/skills) (MIT, `bbadaa6`).
+`poke-holes` is a redesign of `grilling` from [mattpocock/skills](https://github.com/mattpocock/skills) (MIT, `bbadaa6`).
 
 - Kept: the decision tree, the frontier of settled prerequisites, a recommended answer on every question, and looking facts up instead of asking.
 - Changed: one question per round instead of the whole frontier; the split between facts and decisions; a cost line on every recommendation; the stage check that hands a fuzzy intent to intent-interview; the three-label read-back; the trade-off rules from the reading above.
@@ -41,6 +41,6 @@ These sections were read on O'Reilly Learning for this skill. The book is about 
 ## Related skills
 
 - [intent-interview](https://github.com/robfold/intent-interview): finds what the user wants when the request is still fuzzy. It gives no recommendation on questions about intent. Run it before this skill.
-- [domain-glossary](../../domain-glossary/SKILL.md) in this repository: settles the words a decision uses.
-- [grill-with-glossary](../../grill-with-glossary/SKILL.md) in this repository: runs both in one session.
+- [term-keeper](../../term-keeper/SKILL.md) in this repository: settles the words a decision uses.
+- [poke-holes-with-terms](../../poke-holes-with-terms/SKILL.md) in this repository: runs both in one session.
 - [architecture-decisions](https://github.com/robfold/architecture-decisions): writes the full record for a decision that is hard to reverse.

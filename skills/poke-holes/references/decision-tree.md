@@ -1,6 +1,6 @@
 # Decision tree
 
-Use this file with `grill-plan` steps 2 and 4. It defines the tree, the order of questions, and the stop rule.
+Use this file with `poke-holes` steps 2 and 4. It defines the tree, the order of questions, and the stop rule.
 
 ## Terms
 
@@ -30,7 +30,7 @@ From the frontier, ask the decision that:
 2. is the hardest to change later, then
 3. has the least evidence for a recommendation.
 
-After each answer, repeat the same choice on what the answer opened or forced. When no decision is left that is tangled with others, what remains is ordinary design work, not grilling.
+After each answer, repeat the same choice on what the answer opened or forced. When no decision is left that is tangled with others, what remains is ordinary design work, not hole-poking.
 
 ## Context
 
@@ -54,4 +54,4 @@ Ask the user to confirm. Do not act on the plan before they do.
 - **Dependent questions in one round.** The second answer may be wasted when the first answer changes.
 - **Silent assumptions.** A decision you settled without a range from the user is not settled. Ask it.
 - **Generic trade-offs.** A pros-and-cons list that would fit any project, not this plan.
-- **Grilling a fuzzy request.** Recommendations on an unclear intent only echo your guess back. Switch to intent-interview.
+- **Poking holes in a fuzzy request.** Recommendations on an unclear intent only echo your guess back. Switch to intent-interview.

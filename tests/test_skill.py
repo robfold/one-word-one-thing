@@ -6,11 +6,11 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILLS = ROOT / "skills"
-GRILL = SKILLS / "grill-plan"
-GLOSSARY = SKILLS / "domain-glossary"
-COMBO = SKILLS / "grill-with-glossary"
-ALL = (GRILL, GLOSSARY, COMBO)
-WITH_SOURCES = (GRILL, GLOSSARY)
+POKE = SKILLS / "poke-holes"
+KEEPER = SKILLS / "term-keeper"
+COMBO = SKILLS / "poke-holes-with-terms"
+ALL = (POKE, KEEPER, COMBO)
+WITH_SOURCES = (POKE, KEEPER)
 README = ROOT / "README.md"
 README_KO = ROOT / "README.ko.md"
 LICENSE = ROOT / "LICENSE"
@@ -64,7 +64,7 @@ class FrontmatterTest(unittest.TestCase):
 
     def test_only_the_combined_skill_is_user_invoked(self):
         self.assertIn("disable-model-invocation: true", frontmatter(COMBO / "SKILL.md"))
-        for skill in (GRILL, GLOSSARY):
+        for skill in (POKE, KEEPER):
             self.assertNotIn("disable-model-invocation", frontmatter(skill / "SKILL.md"))
 
     def test_skills_stay_small(self):
@@ -103,8 +103,8 @@ class KoreanTextTest(unittest.TestCase):
 class SourcesTest(unittest.TestCase):
     def test_reading_names_the_books_and_upstream_is_credited(self):
         books = {
-            GRILL: ("Software Architecture: The Hard Parts",),
-            GLOSSARY: (
+            POKE: ("Software Architecture: The Hard Parts",),
+            KEEPER: (
                 "Domain-Driven Design: Tackling Complexity in the Heart of Software",
                 "Learning Domain-Driven Design",
             ),
@@ -135,9 +135,9 @@ class SourcesTest(unittest.TestCase):
                 self.assertTrue(resolved.exists(), f"{path.relative_to(ROOT)} -> {target}")
 
 
-class GrillPlanTest(unittest.TestCase):
+class PokeHolesTest(unittest.TestCase):
     def test_steps_and_tree_are_explicit(self):
-        text = read(GRILL / "SKILL.md")
+        text = read(POKE / "SKILL.md")
         for phrase in (
             "**decision**",
             "**prerequisites**",
@@ -151,18 +151,18 @@ class GrillPlanTest(unittest.TestCase):
             self.assertIn(phrase, text)
 
     def test_recommendation_rule_points_to_intent_interview(self):
-        text = read(GRILL / "SKILL.md")
+        text = read(POKE / "SKILL.md")
         self.assertIn("$intent-interview", text)
         self.assertIn("pulls the answer", text)
         self.assertIn("If the intent is fuzzy", text)
 
     def test_read_back_labels_and_hand_off(self):
-        text = read(GRILL / "SKILL.md")
+        text = read(POKE / "SKILL.md")
         for phrase in ("**user**", "**range**", "**open**", "$write-adr", "Build nothing before the user confirms"):
             self.assertIn(phrase, text)
 
     def test_tree_reference_holds_the_order_and_the_stop_rule(self):
-        text = read(GRILL / "references" / "decision-tree.md")
+        text = read(POKE / "references" / "decision-tree.md")
         for phrase in (
             "if A changes, could B have to change?",
             "what the result is for",
@@ -174,7 +174,7 @@ class GrillPlanTest(unittest.TestCase):
             self.assertIn(phrase, text)
 
     def test_question_reference_holds_format_and_answers(self):
-        text = read(GRILL / "references" / "questions.md")
+        text = read(POKE / "references" / "questions.md")
         for phrase in (
             "It stands on its own",
             "Bottom line first",
@@ -188,14 +188,14 @@ class GrillPlanTest(unittest.TestCase):
             self.assertIn(phrase, text)
 
     def test_ui_metadata_invokes_the_skill(self):
-        text = read(GRILL / "agents" / "openai.yaml")
-        self.assertIn('display_name: "Grill Plan"', text)
-        self.assertIn("$grill-plan", text)
+        text = read(POKE / "agents" / "openai.yaml")
+        self.assertIn('display_name: "Poke Holes"', text)
+        self.assertIn("$poke-holes", text)
 
 
-class DomainGlossaryTest(unittest.TestCase):
+class TermKeeperTest(unittest.TestCase):
     def test_steps_and_files_are_explicit(self):
-        text = read(GLOSSARY / "SKILL.md")
+        text = read(KEEPER / "SKILL.md")
         for phrase in (
             "GLOSSARY.md",
             "GLOSSARY-MAP.md",
@@ -208,7 +208,7 @@ class DomainGlossaryTest(unittest.TestCase):
             self.assertIn(phrase, text)
 
     def test_format_rules_are_complete(self):
-        text = read(GLOSSARY / "references" / "glossary-format.md")
+        text = read(KEEPER / "references" / "glossary-format.md")
         for phrase in (
             "One concept, one name",
             "One name, one concept",
@@ -221,40 +221,40 @@ class DomainGlossaryTest(unittest.TestCase):
             self.assertIn(phrase, text)
 
     def test_scenarios_reference_tests_terms_out_loud(self):
-        text = read(GLOSSARY / "references" / "scenarios.md")
+        text = read(KEEPER / "references" / "scenarios.md")
         for heading in ("## Say it out loud", "## Build a scenario", "## Past the happy path", "## Where behaviour goes"):
             self.assertIn(heading, text)
 
     def test_decisions_are_handed_off_not_reimplemented(self):
-        text = read(GLOSSARY / "SKILL.md")
+        text = read(KEEPER / "SKILL.md")
         self.assertIn("$write-adr", text)
         self.assertIn("robfold/architecture-decisions", text)
         self.assertIn("Do not define the ADR format here", text)
-        stub = read(GLOSSARY / "references" / "adr-stub.md")
+        stub = read(KEEPER / "references" / "adr-stub.md")
         for phrase in ("Expensive to reverse", "Surprising without context", "A real trade-off", "Status: Proposed", "Never invent"):
             self.assertIn(phrase, stub)
 
     def test_renames_are_listed_not_made(self):
-        text = read(GLOSSARY / "SKILL.md")
+        text = read(KEEPER / "SKILL.md")
         self.assertIn("List the renames", text)
         self.assertIn("Do not make them", text)
 
     def test_ui_metadata_invokes_the_skill(self):
-        text = read(GLOSSARY / "agents" / "openai.yaml")
-        self.assertIn('display_name: "Domain Glossary"', text)
-        self.assertIn("$domain-glossary", text)
+        text = read(KEEPER / "agents" / "openai.yaml")
+        self.assertIn('display_name: "Term Keeper"', text)
+        self.assertIn("$term-keeper", text)
 
 
-class GrillWithGlossaryTest(unittest.TestCase):
+class PokeHolesWithTermsTest(unittest.TestCase):
     def test_runs_both_skills(self):
         text = read(COMBO / "SKILL.md")
-        for phrase in ("`grill-plan`", "`domain-glossary`", "the stricter one wins", "$intent-interview"):
+        for phrase in ("`poke-holes`", "`term-keeper`", "the stricter one wins", "$intent-interview"):
             self.assertIn(phrase, text)
 
     def test_ui_metadata_blocks_implicit_invocation(self):
         text = read(COMBO / "agents" / "openai.yaml")
-        self.assertIn('display_name: "Grill with Glossary"', text)
-        self.assertIn("$grill-with-glossary", text)
+        self.assertIn('display_name: "Poke Holes with Terms"', text)
+        self.assertIn("$poke-holes-with-terms", text)
         self.assertIn("allow_implicit_invocation: false", text)
 
 
@@ -265,13 +265,13 @@ class PublicSurfaceTest(unittest.TestCase):
 
     def test_plugin_manifests_parse(self):
         plugin = json.loads(read(PLUGIN))
-        self.assertEqual(plugin["name"], "shared-language")
-        self.assertEqual(plugin["version"], "0.2.0")
+        self.assertEqual(plugin["name"], "one-word-one-thing")
+        self.assertEqual(plugin["version"], "0.3.0")
         self.assertEqual(plugin["license"], "MIT")
-        self.assertEqual(plugin["repository"], "https://github.com/robfold/shared-language")
+        self.assertEqual(plugin["repository"], "https://github.com/robfold/one-word-one-thing")
         market = json.loads(read(MARKET))
-        self.assertEqual(market["name"], "shared-language")
-        self.assertEqual([p["name"] for p in market["plugins"]], ["shared-language"])
+        self.assertEqual(market["name"], "one-word-one-thing")
+        self.assertEqual([p["name"] for p in market["plugins"]], ["one-word-one-thing"])
         self.assertEqual(market["plugins"][0]["source"], "./")
 
     def test_readmes_share_the_promise_and_install_paths(self):
@@ -282,14 +282,30 @@ class PublicSurfaceTest(unittest.TestCase):
         self.assertIn("분명한 계획을 결정 하나씩 질문으로 검증하고", korean)
         self.assertIn("공용 용어를 `GLOSSARY.md`에 남깁니다", korean)
         for text in (english, korean):
-            self.assertIn("/plugin marketplace add robfold/shared-language", text)
-            self.assertIn("/plugin install shared-language@shared-language", text)
-            self.assertIn("npx skills add robfold/shared-language", text)
-            self.assertIn("https://github.com/robfold/shared-language.git", text)
+            self.assertIn("/plugin marketplace add robfold/one-word-one-thing", text)
+            self.assertIn("/plugin install one-word-one-thing@one-word-one-thing", text)
+            self.assertIn("npx skills add robfold/one-word-one-thing", text)
+            self.assertIn("https://github.com/robfold/one-word-one-thing.git", text)
             self.assertIn("SKILL.ko.md", text)
-            for skill in ("skills/grill-plan", "skills/domain-glossary", "skills/grill-with-glossary"):
+            for skill in ("skills/poke-holes", "skills/term-keeper", "skills/poke-holes-with-terms"):
                 self.assertIn(skill, text)
-        self.assertIn("$grill-plan", english)
+        self.assertIn("$poke-holes", english)
+
+    def test_readmes_name_the_former_repo(self):
+        self.assertIn("Formerly `shared-language`.", read(README))
+        self.assertIn("예전 이름은 `shared-language`입니다.", read(README_KO))
+
+    def test_old_names_are_not_used_as_names(self):
+        old = ("grill-plan", "domain-glossary", "grill-with-glossary", "shared-language",
+               "deep-modules", "architecture-survey", "bug-diagnosis", "diagnose-bug",
+               "pr-body", "write-pr", "decision-questionnaire", "to-questionnaire")
+        patterns = [p for o in old for p in ("$" + o, "skills/" + o, "robfold/" + o, "name: " + o)]
+        for path in ROOT.rglob("*"):
+            if not path.is_file() or ".git" in path.parts or "tests" in path.parts or path.suffix == ".pyc":
+                continue
+            text = path.read_text(encoding="utf-8")
+            for pattern in patterns:
+                self.assertNotIn(pattern, text, f"{path}: {pattern}")
 
     def test_sources_are_attributed(self):
         for text in (read(README), read(README_KO)):

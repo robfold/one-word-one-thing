@@ -31,7 +31,7 @@ These sections were read on O'Reilly Learning for this skill. The books are abou
 
 ## Upstream
 
-`domain-glossary` is a redesign of `domain-modeling` from [mattpocock/skills](https://github.com/mattpocock/skills) (MIT, `bbadaa6`).
+`term-keeper` is a redesign of `domain-modeling` from [mattpocock/skills](https://github.com/mattpocock/skills) (MIT, `bbadaa6`).
 
 - Kept: `GLOSSARY.md` and `GLOSSARY-MAP.md`, the entry format with `_Avoid_`, relationships inside definitions, challenging terms against the glossary, edge-case scenarios, and decisions kept out of the glossary.
 - Changed: an inference is a question, not an entry; the check of the user against the code; source labels in the read-back; renames listed, not made; a short stub instead of a full ADR format, which lives in robfold/architecture-decisions; the rule that nouns go in the glossary and behaviour in scenarios; the warning for unused terms.
@@ -39,6 +39,6 @@ These sections were read on O'Reilly Learning for this skill. The books are abou
 
 ## Related skills
 
-- [grill-plan](../../grill-plan/SKILL.md) in this repository: settles the decisions that use these words.
-- [grill-with-glossary](../../grill-with-glossary/SKILL.md) in this repository: runs both in one session.
+- [poke-holes](../../poke-holes/SKILL.md) in this repository: settles the decisions that use these words.
+- [poke-holes-with-terms](../../poke-holes-with-terms/SKILL.md) in this repository: runs both in one session.
 - [architecture-decisions](https://github.com/robfold/architecture-decisions): `$write-adr` writes the full record for a decision that is expensive to reverse.

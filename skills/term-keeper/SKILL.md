@@ -1,9 +1,9 @@
 ---
-name: domain-glossary
+name: term-keeper
 description: Keep one shared language for a project in GLOSSARY.md, with one name per concept, definitions in the project's own words, edge-case scenarios that test each term, and every settled term written down in the same turn. Use when a project's terms are being created, challenged, or changed, when writing or editing GLOSSARY.md or GLOSSARY-MAP.md, when one thing has several names, or when one word means different things in the code and in conversation. Korean triggers "용어 정리해", "용어집 만들어", "GLOSSARY 갱신", "이 단어 뜻 맞춰". For a decision that is expensive to reverse, use write-adr from architecture-decisions.
 ---
 
-# Domain Glossary
+# Term Keeper
 
 One concept, one name, one meaning, in the conversation, the code, and `GLOSSARY.md`. The glossary says what things are in this project, and it changes the moment a term is settled.
 
