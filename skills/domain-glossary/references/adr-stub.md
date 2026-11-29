@@ -1,6 +1,6 @@
-# ADR Stub
+# ADR stub
 
-Use this only when `$write-adr` from robfold/architecture-decisions is not installed. A stub records that a decision was made and why, so it is not lost. It is not a full decision record.
+Use this file with `domain-glossary` step 5, and only when `$write-adr` from robfold/architecture-decisions is not installed. A stub records that a decision was made and why, so it is not lost. It is not a full decision record.
 
 ## When to write one
 
