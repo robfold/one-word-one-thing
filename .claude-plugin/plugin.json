@@ -1,0 +1,10 @@
+{
+  "name": "shared-language",
+  "version": "0.2.0",
+  "description": "Stress-test a clear plan one decision at a time and keep the project's shared language in GLOSSARY.md.",
+  "author": {
+    "name": "Rob"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/robfold/shared-language"
+}

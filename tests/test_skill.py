@@ -1,4 +1,5 @@
 from pathlib import Path
+import json
 import re
 import unittest
 
@@ -8,9 +9,14 @@ SKILLS = ROOT / "skills"
 GRILL = SKILLS / "grill-plan"
 GLOSSARY = SKILLS / "domain-glossary"
 COMBO = SKILLS / "grill-with-glossary"
+ALL = (GRILL, GLOSSARY, COMBO)
+WITH_SOURCES = (GRILL, GLOSSARY)
 README = ROOT / "README.md"
 README_KO = ROOT / "README.ko.md"
 LICENSE = ROOT / "LICENSE"
+PLUGIN = ROOT / ".claude-plugin" / "plugin.json"
+MARKET = ROOT / ".claude-plugin" / "marketplace.json"
+KO_LINE = "에이전트가 읽는 정본은 [SKILL.md](SKILL.md)다. 이 파일은 같은 내용을 사람이 읽도록 옮긴 것이다."
 
 
 def read(path):
@@ -18,19 +24,42 @@ def read(path):
 
 
 def frontmatter(path):
-    text = read(path)
-    match = re.match(r"^---\n(.*?)\n---\n", text, re.DOTALL)
+    match = re.match(r"^---\n(.*?)\n---\n", read(path), re.DOTALL)
     assert match, f"no frontmatter in {path}"
     return match.group(1)
 
 
+def without_fences(text):
+    return re.sub(r"```.*?```", "", text, flags=re.DOTALL)
+
+
+def heading_counts(path):
+    text = without_fences(read(path))
+    return (
+        len(re.findall(r"(?m)^## ", text)),
+        len(re.findall(r"(?m)^### ", text)),
+    )
+
+
+def section(text, heading):
+    match = re.search(rf"(?ms)^## {re.escape(heading)}\n(.*?)(?=^## |\Z)", text)
+    assert match, f"no section {heading}"
+    return match.group(1)
+
+
+def words(path):
+    return len(re.findall(r"\S+", read(path)))
+
+
 class FrontmatterTest(unittest.TestCase):
     def test_every_skill_is_discoverable(self):
-        for skill in (GRILL, GLOSSARY, COMBO):
+        for skill in ALL:
             meta = frontmatter(skill / "SKILL.md")
             self.assertRegex(meta, rf"(?m)^name: {skill.name}$")
-            self.assertRegex(meta, r"(?m)^description: Use when .+")
-            self.assertIn("Korean triggers", meta)
+            description = re.search(r"(?m)^description: (.+)$", meta).group(1)
+            self.assertIn("Use ", description)
+            self.assertIn("Korean triggers", description)
+            self.assertNotIn(": ", description, "plain YAML scalar must not hold ': '")
             self.assertNotIn("TODO", read(skill / "SKILL.md"))
 
     def test_only_the_combined_skill_is_user_invoked(self):
@@ -39,47 +68,122 @@ class FrontmatterTest(unittest.TestCase):
             self.assertNotIn("disable-model-invocation", frontmatter(skill / "SKILL.md"))
 
     def test_skills_stay_small(self):
-        for skill in (GRILL, GLOSSARY, COMBO):
-            words = re.findall(r"\S+", read(skill / "SKILL.md"))
-            self.assertLessEqual(len(words), 700, skill.name)
+        for skill in ALL:
+            self.assertLessEqual(words(skill / "SKILL.md"), 900, skill.name)
 
-    def test_references_are_linked_and_present(self):
-        for skill in (GRILL, GLOSSARY):
+    def test_house_shape(self):
+        for skill in ALL:
             text = read(skill / "SKILL.md")
-            for link in re.findall(r"\]\((references/[^)]+)\)", text):
-                self.assertTrue((skill / link).is_file(), link)
+            self.assertRegex(text, r"fails in three ways:\n\n- \*\*.+\n- \*\*.+\n- \*\*.+")
+            self.assertIn("\n## Steps\n", text)
+            self.assertIn("\n### 1. ", text)
+            self.assertIn("\n## Rules that hold at every size\n", text)
+            self.assertIn("\n## Sources\n", text)
+
+
+class KoreanTextTest(unittest.TestCase):
+    def test_korean_skill_mirrors_the_english_one(self):
+        for skill in ALL:
+            ko = skill / "SKILL.ko.md"
+            self.assertTrue(ko.is_file(), ko)
+            text = read(ko)
+            self.assertFalse(text.startswith("---"), "SKILL.ko.md must not carry frontmatter")
+            self.assertTrue(text.startswith("# ") and "(한국어)" in text.splitlines()[0], ko)
+            self.assertIn(KO_LINE, text)
+            self.assertEqual(heading_counts(skill / "SKILL.md"), heading_counts(ko), skill.name)
+
+    def test_korean_sources_mirror_the_english_ones(self):
+        for skill in WITH_SOURCES:
+            en = skill / "references" / "sources.md"
+            ko = skill / "references" / "sources.ko.md"
+            self.assertTrue(ko.is_file(), ko)
+            self.assertEqual(heading_counts(en), heading_counts(ko), skill.name)
+
+
+class SourcesTest(unittest.TestCase):
+    def test_reading_names_the_books_and_upstream_is_credited(self):
+        books = {
+            GRILL: ("Software Architecture: The Hard Parts",),
+            GLOSSARY: (
+                "Domain-Driven Design: Tackling Complexity in the Heart of Software",
+                "Learning Domain-Driven Design",
+            ),
+        }
+        for skill, titles in books.items():
+            text = read(skill / "references" / "sources.md")
+            reading = section(text, "Reading")
+            self.assertIn("O'Reilly Learning", reading)
+            self.assertIn("the authors do not make that claim", reading)
+            for title in titles:
+                self.assertIn(title, reading)
+            self.assertIn("| Rule | What happened |", section(text, "Practice"))
+            self.assertIn("| Rule | Reason |", section(text, "Practice"))
+            self.assertIn("mattpocock/skills", section(text, "Upstream"))
+            self.assertIn("bbadaa6", section(text, "Upstream"))
+
+    def test_every_relative_link_resolves(self):
+        files = []
+        for skill in ALL:
+            files += [skill / "SKILL.md", skill / "SKILL.ko.md"]
+            files += sorted((skill / "references").glob("*.md")) if (skill / "references").is_dir() else []
+        files += [README, README_KO]
+        for path in files:
+            for target in re.findall(r"\]\(([^)\s]+)\)", without_fences(read(path))):
+                if re.match(r"[a-z]+:", target) or target.startswith("#"):
+                    continue
+                resolved = (path.parent / target.split("#")[0]).resolve()
+                self.assertTrue(resolved.exists(), f"{path.relative_to(ROOT)} -> {target}")
 
 
 class GrillPlanTest(unittest.TestCase):
-    def test_workflow_and_tree_are_explicit(self):
+    def test_steps_and_tree_are_explicit(self):
         text = read(GRILL / "SKILL.md")
         for phrase in (
-            "Read → Map → Ask → Update → Read back → Record",
-            "decision tree",
-            "frontier",
-            "one question per round",
-            "recommended answer",
+            "**decision**",
+            "**prerequisites**",
+            "**frontier**",
+            "**hard to change later**",
+            "**one question per round**",
+            "**recommended answer**",
+            "what it gives up",
             "Never ask the user for a fact you can look up",
         ):
             self.assertIn(phrase, text)
 
     def test_recommendation_rule_points_to_intent_interview(self):
         text = read(GRILL / "SKILL.md")
-        self.assertIn("intent-interview", text)
+        self.assertIn("$intent-interview", text)
         self.assertIn("pulls the answer", text)
-        self.assertIn("Intent is fuzzy", text)
+        self.assertIn("If the intent is fuzzy", text)
 
-    def test_evidence_and_read_back_are_not_invented(self):
-        text = read(GRILL / "SKILL.md") + read(GRILL / "references" / "decision-tree.md")
+    def test_read_back_labels_and_hand_off(self):
+        text = read(GRILL / "SKILL.md")
+        for phrase in ("**user**", "**range**", "**open**", "$write-adr", "Build nothing before the user confirms"):
+            self.assertIn(phrase, text)
+
+    def test_tree_reference_holds_the_order_and_the_stop_rule(self):
+        text = read(GRILL / "references" / "decision-tree.md")
         for phrase in (
-            "confirmed facts",
-            "inferences",
-            "unknowns",
-            "decided by the user",
-            "still open",
+            "if A changes, could B have to change?",
+            "what the result is for",
+            "A goal nobody can measure is defined too vaguely",
+            "## Order of questions",
+            "## Context",
+            "## Stop rule",
+        ):
+            self.assertIn(phrase, text)
+
+    def test_question_reference_holds_format_and_answers(self):
+        text = read(GRILL / "references" / "questions.md")
+        for phrase in (
+            "It stands on its own",
+            "Bottom line first",
+            "mutually exclusive and collectively exhaustive",
+            "No recommendation: I have no evidence either way",
+            "No selling",
             "Do not record it as the user's answer",
-            "Do not recommend without a reason",
-            "No recommendation",
+            "## Facts versus decisions",
+            "## Answers",
         ):
             self.assertIn(phrase, text)
 
@@ -90,14 +194,16 @@ class GrillPlanTest(unittest.TestCase):
 
 
 class DomainGlossaryTest(unittest.TestCase):
-    def test_workflow_and_files_are_explicit(self):
+    def test_steps_and_files_are_explicit(self):
         text = read(GLOSSARY / "SKILL.md")
         for phrase in (
-            "Locate → Challenge → Probe → Check → Write → Hand off",
             "GLOSSARY.md",
             "GLOSSARY-MAP.md",
             "edge-case scenario",
             "in the same turn",
+            "A name you have not checked is a guess",
+            "**Your own inference is a question, not an entry.**",
+            "**unsettled**",
         ):
             self.assertIn(phrase, text)
 
@@ -105,14 +211,19 @@ class DomainGlossaryTest(unittest.TestCase):
         text = read(GLOSSARY / "references" / "glossary-format.md")
         for phrase in (
             "One concept, one name",
+            "One name, one concept",
             "_Avoid_",
             "Say what it is, not what it does",
             "Project terms only",
             "No implementation",
             "## Map format",
-            "## Edge-case scenarios",
         ):
             self.assertIn(phrase, text)
+
+    def test_scenarios_reference_tests_terms_out_loud(self):
+        text = read(GLOSSARY / "references" / "scenarios.md")
+        for heading in ("## Say it out loud", "## Build a scenario", "## Past the happy path", "## Where behaviour goes"):
+            self.assertIn(heading, text)
 
     def test_decisions_are_handed_off_not_reimplemented(self):
         text = read(GLOSSARY / "SKILL.md")
@@ -123,10 +234,10 @@ class DomainGlossaryTest(unittest.TestCase):
         for phrase in ("Expensive to reverse", "Surprising without context", "A real trade-off", "Status: Proposed", "Never invent"):
             self.assertIn(phrase, stub)
 
-    def test_guesses_are_not_written_as_definitions(self):
+    def test_renames_are_listed_not_made(self):
         text = read(GLOSSARY / "SKILL.md")
-        self.assertIn("Your own inference is a question, not an entry", text)
-        self.assertIn("Do not rename terms in the code", text)
+        self.assertIn("List the renames", text)
+        self.assertIn("Do not make them", text)
 
     def test_ui_metadata_invokes_the_skill(self):
         text = read(GLOSSARY / "agents" / "openai.yaml")
@@ -149,26 +260,40 @@ class GrillWithGlossaryTest(unittest.TestCase):
 
 class PublicSurfaceTest(unittest.TestCase):
     def test_public_files_exist(self):
-        for path in (README, README_KO, LICENSE):
+        for path in (README, README_KO, LICENSE, PLUGIN, MARKET):
             self.assertTrue(path.is_file(), path)
 
-    def test_readmes_share_the_promise_and_install_path(self):
+    def test_plugin_manifests_parse(self):
+        plugin = json.loads(read(PLUGIN))
+        self.assertEqual(plugin["name"], "shared-language")
+        self.assertEqual(plugin["version"], "0.2.0")
+        self.assertEqual(plugin["license"], "MIT")
+        self.assertEqual(plugin["repository"], "https://github.com/robfold/shared-language")
+        market = json.loads(read(MARKET))
+        self.assertEqual(market["name"], "shared-language")
+        self.assertEqual([p["name"] for p in market["plugins"]], ["shared-language"])
+        self.assertEqual(market["plugins"][0]["source"], "./")
+
+    def test_readmes_share_the_promise_and_install_paths(self):
         english = read(README)
         korean = read(README_KO)
         self.assertIn("Stress-test a clear plan one decision at a time", english)
         self.assertIn("shared language in `GLOSSARY.md`", english)
-        self.assertIn("분명한 계획을 결정 하나씩 질문으로 검증합니다", korean)
+        self.assertIn("분명한 계획을 결정 하나씩 질문으로 검증하고", korean)
         self.assertIn("공용 용어를 `GLOSSARY.md`에 남깁니다", korean)
         for text in (english, korean):
+            self.assertIn("/plugin marketplace add robfold/shared-language", text)
+            self.assertIn("/plugin install shared-language@shared-language", text)
             self.assertIn("npx skills add robfold/shared-language", text)
             self.assertIn("https://github.com/robfold/shared-language.git", text)
+            self.assertIn("SKILL.ko.md", text)
             for skill in ("skills/grill-plan", "skills/domain-glossary", "skills/grill-with-glossary"):
                 self.assertIn(skill, text)
         self.assertIn("$grill-plan", english)
 
     def test_sources_are_attributed(self):
         for text in (read(README), read(README_KO)):
-            for phrase in ("mattpocock/skills", "Matt Pocock", "Eric Evans", "Domain-Driven Design"):
+            for phrase in ("mattpocock/skills", "Matt Pocock", "Eric Evans", "Domain-Driven Design", "The Hard Parts", "Khononov"):
                 self.assertIn(phrase, text)
 
     def test_license_is_mit_and_credits_both_authors(self):

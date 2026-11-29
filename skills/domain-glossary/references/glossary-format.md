@@ -1,6 +1,6 @@
-# Glossary Format
+# Glossary format
 
-Use this file with `domain-glossary`. It defines the files, the entry format, and the rules for one or several contexts.
+Use this file with `domain-glossary` steps 1, 2, and 6. It defines the files, the entry format, and the rules for one or several contexts.
 
 ## Files
 
@@ -17,7 +17,9 @@ How to tell which shape applies:
 2. Only a root `GLOSSARY.md` exists: one context.
 3. Neither exists: create a root `GLOSSARY.md` when the first term is settled.
 
-Move to several contexts only when one word must mean different things in different parts of the system. Two teams using different words for the same thing is a naming problem, not a second context.
+Move to several contexts only when one word must mean different things in different parts of the system. Two people using different words for the same thing is a naming problem, not a second context.
+
+The glossary is shared. Whoever settles a term updates the file; it does not wait for one keeper.
 
 ## Entry format
 
@@ -47,13 +49,14 @@ _Avoid_: book, item
 
 Rules:
 
-- **One concept, one name.** List the other names under `_Avoid_`.
-- **Say what it is, not what it does.** "A Member's place in the queue" is a definition. "Used to notify members" is behavior.
+- **One concept, one name.** List the other names under `_Avoid_`. Add an alias the moment you hear it, even when the wrong name was your own.
+- **One name, one concept.** When one word covers two things ("policy" as a rule and as a contract), split it into two terms and retire the word.
+- **Say what it is, not what it does.** "A Member's place in the queue" is a definition. "Used to notify members" is behaviour; put it in a scenario.
 - **One or two sentences.** If it needs more, the term probably hides two concepts. Split it.
 - **Relationships live inside definitions.** Bold the related term and let the sentence state the relation ("who may place a **Hold**").
-- **Project terms only.** Leave out general programming words.
+- **Project terms only.** Leave out general programming words (cache, retry, timeout), even if the code uses them everywhere.
+- **No implementation.** No table names, class names, file paths, or flags. The code already says those.
 - **Group under subheadings** when clusters appear. A flat list is fine for a small glossary.
-- **No implementation.** No table names, class names, file paths, or flags.
 
 Optional markers, used only when needed:
 
@@ -79,21 +82,11 @@ Optional markers, used only when needed:
 
 When several contexts exist, decide which one the current topic belongs to. If it could be two, ask before writing.
 
-## Edge-case scenarios
-
-A good scenario is concrete, short, and forces a choice between two meanings. Build it from:
-
-- **Boundaries in time:** the same day, an expired state, a retry after a failure.
-- **Counts:** zero, one, many, the same thing twice.
-- **Ownership:** two people act on the same thing; a thing moves between contexts.
-- **Reversal:** cancel, undo, refund, return.
-
-Example: "A **Member** has two **Holds** on the same title and one **Copy** comes back. Do both holds advance, or only one?"
-
 ## Common failures
 
 - A definition that describes a database table.
-- `_Avoid_` lists left empty when the conversation used several names.
-- A second context created to solve a naming argument.
+- An `_Avoid_` line left empty although the conversation used several names.
+- A second context created to settle a naming argument.
 - Entries batched at the end of the session, after the reasons are forgotten.
-- A decision ("we store holds for 7 days") written as a definition.
+- A decision ("we keep holds for 7 days") written as a definition.
+- An entry nobody has used since it was written, still read as current.

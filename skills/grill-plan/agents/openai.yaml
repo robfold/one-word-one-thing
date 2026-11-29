@@ -1,4 +1,4 @@
 interface:
   display_name: "Grill Plan"
   short_description: "Stress-test a clear plan one decision at a time"
-  default_prompt: "Use $grill-plan to find the open decisions in this plan and settle them with me one question at a time, with a recommended answer and evidence on each."
+  default_prompt: "Use $grill-plan to find the open decisions in this plan and settle them with me one question at a time, with a recommended answer, its evidence, and what it gives up on each."

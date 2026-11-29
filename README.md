@@ -1,104 +1,87 @@
-# Shared Language
+# shared-language
 
-Stress-test a clear plan one decision at a time, and keep the project's shared language in `GLOSSARY.md` while you do it.
+English · [한국어](README.ko.md)
 
-Shared Language is three small agent skills. `grill-plan` finds the decisions a plan leaves open and settles them with you in dependency order, with a recommended answer and its evidence on every question. `domain-glossary` keeps one name per concept, tests each term with edge-case scenarios, and writes it down the moment it is settled. `grill-with-glossary` runs both in one session.
+Stress-test a clear plan one decision at a time, and keep the project's shared language in `GLOSSARY.md` while you do it. Three skills: `grill-plan` settles a plan's open decisions in the order they depend on each other, `domain-glossary` keeps one name per concept, and `grill-with-glossary` runs both in one session.
 
-English | [한국어](README.ko.md)
+- **The user makes the decisions.** The agent looks facts up in the code and asks only what the user must decide, one question per round, in the order the decisions depend on each other.
+- **Every recommendation shows its cost.** Each question carries a recommended answer, its evidence, and what it gives up. With no evidence, the question says "No recommendation".
+- **Nothing is built before the read-back.** Every decision is read back as **user**, **range**, or **open**, and the user confirms the list.
+- **One concept, one name.** Each term gets a definition in the project's words, an `_Avoid_` line for its other names, and an edge-case scenario that tests it.
+- **A guess is a question, not an entry.** Definitions come from the user or the code, and the read-back says which.
+- **Decisions leave the glossary.** A decision that is expensive to reverse goes to `$write-adr` from [architecture-decisions](https://github.com/robfold/architecture-decisions), or to a short stub.
 
-## What it prevents
+Each skill folder holds `SKILL.md`, the text the agent loads, and `SKILL.ko.md`, the same text in Korean for people.
 
-- An agent building from a plan that still hides open decisions.
-- Questions asked in the wrong order, so a later answer wastes an earlier one.
-- The agent asking you for facts it could read in the code.
-- One concept with three names, or one word with two meanings, spreading through code and conversation.
-- Glossary entries written from the agent's guess instead of your answer or the code.
-- Decisions that are expensive to reverse buried in a glossary instead of a decision record.
+## Shape
 
-## What you get
+```
+fuzzy request ──── intent-interview (another repository)
+clear plan ─────── grill-plan ────────── decision list: user / range / open
+words in play ──── domain-glossary ───── GLOSSARY.md + code renames, listed not made
+both at once ───── grill-with-glossary (you start it)
+hard to reverse ── write-adr from architecture-decisions, or a short stub
+```
 
-| Feature | Advantage | Benefit |
-|---|---|---|
-| Decision tree and frontier | Asks only decisions whose prerequisites are settled, one per round | No answer is wasted by a later one |
-| Recommended answer with evidence | Every question names a file, a constraint, or an earlier answer | You can say "yes" fast, and see why |
-| Facts versus decisions | The agent looks up facts; you make decisions | You are never asked what the repository already says |
-| Three-group read-back | Separates decided by you, decided inside your range, and still open | Nothing is silently assumed |
-| One name per concept | Opinionated definitions with an `_Avoid_` line | Shorter, consistent wording in code and chat |
-| Edge-case scenarios | Concrete boundary cases force a choice between meanings | Terms hold up when the rules get hard |
-| Decision hand-off | Expensive decisions go to `$write-adr`, or to a short stub | The glossary stays a glossary |
+| Reference | Settles |
+|---|---|
+| [decision-tree.md](skills/grill-plan/references/decision-tree.md) | Decisions, prerequisites, the frontier, the order of questions, the stop rule |
+| [questions.md](skills/grill-plan/references/questions.md) | The question format, facts versus decisions, how each answer is recorded |
+| [glossary-format.md](skills/domain-glossary/references/glossary-format.md) | `GLOSSARY.md`, `GLOSSARY-MAP.md`, the entry format, `_Avoid_` |
+| [scenarios.md](skills/domain-glossary/references/scenarios.md) | Saying a term out loud, edge-case scenarios, where behaviour goes |
+| [adr-stub.md](skills/domain-glossary/references/adr-stub.md) | The short decision stub when architecture-decisions is not installed |
 
-## Skills
-
-| Skill | Invoked by | Use when |
-|---|---|---|
-| `skills/grill-plan` | You or the agent | A plan is clear and needs stress-testing |
-| `skills/domain-glossary` | You or the agent | Terms are created, challenged, or changed |
-| `skills/grill-with-glossary` | You only | You want both in one session |
-
-`grill-plan` recommends an answer on every question. That is deliberate. It runs **after** the intent is clear. When the request is still fuzzy, use [intent-interview](https://github.com/robfold/intent-interview) first: it gives no recommendation on questions about what you want, because a recommendation pulls the answer. For full decision records, `domain-glossary` hands off to [architecture-decisions](https://github.com/robfold/architecture-decisions) when it is installed.
-
-## Workflow
-
-`grill-plan` follows **Read → Map → Ask → Update → Read back → Record**:
-
-1. Read the plan and the code it touches. Sort what you learn into confirmed facts, inferences, and unknowns.
-2. Map the open decisions as a tree and mark the frontier.
-3. Ask one frontier question, with a recommended answer and its evidence.
-4. Record the answer and recompute the frontier.
-5. Read back every decision in three groups and wait for confirmation.
-6. Record the confirmed list where the next step will read it.
-
-`domain-glossary` follows **Locate → Challenge → Probe → Check → Write → Hand off**.
+To find what the user wants before there is a plan, use [intent-interview](https://github.com/robfold/intent-interview).
 
 ## Install
 
-With the skills CLI:
+Claude Code:
 
-```sh
+```
+/plugin marketplace add robfold/shared-language
+/plugin install shared-language@shared-language
+```
+
+Other agents, with the [skills CLI](https://skills.sh):
+
+```
 npx skills add robfold/shared-language
 ```
 
-Or clone the repository and copy the skills into your user skills directory:
+Or clone the repository and copy the three skill folders into your agent's skills folder (for Claude Code, `~/.claude/skills/`):
 
 ```sh
 git clone https://github.com/robfold/shared-language.git
-cd shared-language
-mkdir -p ~/.agents/skills
-cp -R skills/grill-plan skills/domain-glossary skills/grill-with-glossary ~/.agents/skills/
+cp -R shared-language/skills/grill-plan shared-language/skills/domain-glossary shared-language/skills/grill-with-glossary ~/.claude/skills/
 ```
-
-For Codex-specific discovery, copy the same directories to `~/.codex/skills/` instead.
 
 ## Use
 
+Tell your agent "grill me on this plan", "poke holes in this", or "we keep saying account for two different things". Or call a skill by name:
+
 ```text
 $grill-plan Here is the plan for moving sessions out of cookies. Find the open decisions and settle them with me one at a time.
-```
-
-```text
 $domain-glossary We keep saying "account" for both the person and the login. Sort it out in GLOSSARY.md.
-```
-
-```text
 $grill-with-glossary Grill the refund plan in docs/refunds.md and keep GLOSSARY.md current as we go.
 ```
 
-## Boundaries
+The skills:
 
-- No CLI, web application, or runtime dependency.
-- No code renames. The skills list the renames the new language implies; you decide.
-- No full ADR convention. That lives in architecture-decisions.
-- No automatic commit, publication, or external-system write.
-- The grilling settles decisions. It does not approve execution or deploys.
+1. Read the plan and the code, and sort what they learn into confirmed facts, inferences, and unknowns.
+2. Map the open decisions and the terms in play, and ask one question per round.
+3. Write each settled term to `GLOSSARY.md` in the same turn.
+4. Read back the decisions as user, range, or open, and the glossary changes with their sources, before anything is built.
 
 ## Sources
 
-Redesigned from Matt Pocock's MIT-licensed [`mattpocock/skills`](https://github.com/mattpocock/skills): [`grilling`](https://github.com/mattpocock/skills/tree/main/skills/productivity/grilling), [`domain-modeling`](https://github.com/mattpocock/skills/tree/main/skills/engineering/domain-modeling), and [`grill-with-docs`](https://github.com/mattpocock/skills/tree/main/skills/engineering/grill-with-docs). The ideas of a decision tree, a frontier of settled prerequisites, recommended answers, and an opinionated glossary with names to avoid come from there. The text, the one-question rounds, the fact and decision split, the three-group read-back, the edge-case scenario guide, and the hand-off to robfold skills are new.
+The skills are a redesign of three skills from Matt Pocock's MIT-licensed [`mattpocock/skills`](https://github.com/mattpocock/skills) (`grilling`, `domain-modeling`, `grill-with-docs`), checked against three books:
 
-- Eric Evans, *Domain-Driven Design: Tackling Complexity in the Heart of Software* (2003): ubiquitous language and bounded contexts.
-- Martin Fowler, [Ubiquitous Language](https://martinfowler.com/bliki/UbiquitousLanguage.html) and [Bounded Context](https://martinfowler.com/bliki/BoundedContext.html)
-- Michael Nygard, [Documenting Architecture Decisions](https://www.cognitect.com/blog/2011/11/15/documenting-architecture-decisions)
+- Neal Ford, Mark Richards, Pramod Sadalage, Zhamak Dehghani, *Software Architecture: The Hard Parts*
+- Eric Evans, *Domain-Driven Design: Tackling Complexity in the Heart of Software*
+- Vlad Khononov, *Learning Domain-Driven Design*
+
+The wording is new. The sources files for [grill-plan](skills/grill-plan/references/sources.md) and [domain-glossary](skills/domain-glossary/references/sources.md) list the sections read, which rules came from something that happened, and which were set in advance.
 
 ## License
 
-MIT. Copyright (c) 2026 Matt Pocock. Copyright (c) 2026 Rob.
+[MIT](LICENSE). Copyright (c) 2026 Matt Pocock. Copyright (c) 2026 Rob.
