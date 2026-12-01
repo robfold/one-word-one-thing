@@ -74,6 +74,12 @@ $poke-holes-with-terms docs/refunds.md의 환불 계획의 구멍을 찾으면�
 3. 정해진 용어는 그 턴에 `GLOSSARY.md`에 씁니다.
 4. 무엇이든 만들기 전에 결정 목록(user, range, open)과 출처를 붙인 용어집 변경을 읽어 드립니다.
 
+## 시험
+
+```sh
+python3 -m unittest discover -s tests
+```
+
 ## 출처
 
 이 스킬들은 Matt Pocock의 MIT 라이선스 저장소 [`mattpocock/skills`](https://github.com/mattpocock/skills)에 있는 `grilling`, `domain-modeling`, `grill-with-docs`를 다시 설계한 것입니다. 그리고 다음 세 권과 대조했습니다.

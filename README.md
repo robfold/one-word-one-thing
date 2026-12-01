@@ -74,6 +74,12 @@ The skills:
 3. Write each settled term to `GLOSSARY.md` in the same turn.
 4. Read back the decisions as user, range, or open, and the glossary changes with their sources, before anything is built.
 
+## Testing
+
+```sh
+python3 -m unittest discover -s tests
+```
+
 ## Sources
 
 The skills are a redesign of three skills from Matt Pocock's MIT-licensed [`mattpocock/skills`](https://github.com/mattpocock/skills) (`grilling`, `domain-modeling`, `grill-with-docs`), checked against three books:
