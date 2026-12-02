@@ -1,5 +1,5 @@
 {
-  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
   "name": "one-word-one-thing",
   "description": "Poke holes in a clear plan one question at a time, with a recommended answer, its evidence, and its cost, and keep one name per concept in GLOSSARY.md.",
   "owner": {
