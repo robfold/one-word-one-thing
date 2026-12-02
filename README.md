@@ -18,7 +18,7 @@ Each skill folder holds `SKILL.md`, the text the agent loads, and `SKILL.ko.md`,
 ## Shape
 
 ```
-fuzzy request ──── intent-interview (another repository)
+fuzzy request ──── ask what outcome the user wants
 clear plan ─────── poke-holes ────────── decision list: user / range / open
 words in play ──── term-keeper ───── GLOSSARY.md + code renames, listed not made
 both at once ───── poke-holes-with-terms (you start it)
@@ -32,8 +32,6 @@ hard to reverse ── write-adr from architecture-decisions, or a short stub
 | [glossary-format.md](skills/term-keeper/references/glossary-format.md) | `GLOSSARY.md`, `GLOSSARY-MAP.md`, the entry format, `_Avoid_` |
 | [scenarios.md](skills/term-keeper/references/scenarios.md) | Saying a term out loud, edge-case scenarios, where behaviour goes |
 | [adr-stub.md](skills/term-keeper/references/adr-stub.md) | The short decision stub when architecture-decisions is not installed |
-
-To find what the user wants before there is a plan, use [intent-interview](https://github.com/robfold/intent-interview).
 
 ## Install
 

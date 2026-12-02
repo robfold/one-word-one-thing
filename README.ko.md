@@ -18,7 +18,7 @@
 ## 생김새
 
 ```
-흐린 요청 ──────── intent-interview (다른 저장소)
+흐린 요청 ──────── 사용자가 원하는 결과부터 묻기
 분명한 계획 ────── poke-holes ────────── 결정 목록: user / range / open
 쓰이는 말 ──────── term-keeper ───── GLOSSARY.md + 코드 이름 바꾸기 목록 (직접 하지 않음)
 둘을 함께 ──────── poke-holes-with-terms (사용자가 시작)
@@ -32,8 +32,6 @@
 | [glossary-format.md](skills/term-keeper/references/glossary-format.md) | `GLOSSARY.md`, `GLOSSARY-MAP.md`, 항목 형식, `_Avoid_` |
 | [scenarios.md](skills/term-keeper/references/scenarios.md) | 용어를 소리 내어 말하기, 경계 사례, 동작을 두는 곳 |
 | [adr-stub.md](skills/term-keeper/references/adr-stub.md) | architecture-decisions가 없을 때 쓰는 짧은 결정 초안 |
-
-계획이 생기기 전에 사용자가 무엇을 원하는지 찾으려면 [intent-interview](https://github.com/robfold/intent-interview)를 씁니다.
 
 ## 설치
 

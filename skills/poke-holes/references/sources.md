@@ -19,7 +19,7 @@ The others were set in advance, for a stated reason:
 | One question per round | Several questions at once invite the easy answers and skip the one that matters. |
 | No recommendation without evidence and a cost | A bare recommendation reads as confidence. The user accepts a trade-off they never saw. |
 | "You decide" is not the user's answer | A later reader must know which choices the user made and which the agent made inside a range. |
-| Recommend only after the intent is confirmed | On a question about what the user wants, a recommendation pulls the answer. That is intent-interview's rule, and this skill runs after it. |
+| Recommend only after the intent is confirmed | On a question about what the user wants, a recommendation pulls the answer. |
 
 ## Reading
 
@@ -35,12 +35,11 @@ These sections were read on O'Reilly Learning for this skill. The book is about 
 `poke-holes` is a redesign of `grilling` from [mattpocock/skills](https://github.com/mattpocock/skills) (MIT, `bbadaa6`).
 
 - Kept: the decision tree, the frontier of settled prerequisites, a recommended answer on every question, and looking facts up instead of asking.
-- Changed: one question per round instead of the whole frontier; the split between facts and decisions; a cost line on every recommendation; the stage check that hands a fuzzy intent to intent-interview; the three-label read-back; the trade-off rules from the reading above.
+- Changed: one question per round instead of the whole frontier; the split between facts and decisions; a cost line on every recommendation; the stage check that pauses recommendations until the user clarifies the goal; the three-label read-back; the trade-off rules from the reading above.
 - The text is new.
 
 ## Related skills
 
-- [intent-interview](https://github.com/robfold/intent-interview): finds what the user wants when the request is still fuzzy. It gives no recommendation on questions about intent. Run it before this skill.
 - [term-keeper](../../term-keeper/SKILL.md) in this repository: settles the words a decision uses.
 - [poke-holes-with-terms](../../poke-holes-with-terms/SKILL.md) in this repository: runs both in one session.
 - [architecture-decisions](https://github.com/robfold/architecture-decisions): writes the full record for a decision that is hard to reverse.

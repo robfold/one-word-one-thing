@@ -54,4 +54,4 @@ Ask the user to confirm. Do not act on the plan before they do.
 - **Dependent questions in one round.** The second answer may be wasted when the first answer changes.
 - **Silent assumptions.** A decision you settled without a range from the user is not settled. Ask it.
 - **Generic trade-offs.** A pros-and-cons list that would fit any project, not this plan.
-- **Poking holes in a fuzzy request.** Recommendations on an unclear intent only echo your guess back. Switch to intent-interview.
+- **Poking holes in a fuzzy request.** Recommendations on an unclear intent only echo your guess back. Ask what outcome the user wants before offering options.
