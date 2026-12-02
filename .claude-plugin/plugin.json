@@ -6,5 +6,6 @@
     "name": "Rob"
   },
   "license": "MIT",
-  "repository": "https://github.com/robfold/one-word-one-thing"
+  "repository": "https://github.com/robfold/one-word-one-thing",
+  "homepage": "https://github.com/robfold/one-word-one-thing#readme"
 }
