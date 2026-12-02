@@ -150,9 +150,10 @@ class PokeHolesTest(unittest.TestCase):
         ):
             self.assertIn(phrase, text)
 
-    def test_recommendation_rule_points_to_intent_interview(self):
+    def test_recommendation_rule_clarifies_the_goal_first(self):
+        """Given a fuzzy request, when a recommendation would lead the user, then the skill asks for the desired outcome."""
         text = read(POKE / "SKILL.md")
-        self.assertIn("$intent-interview", text)
+        self.assertIn("ask what outcome the user wants without suggesting an answer", text)
         self.assertIn("pulls the answer", text)
         self.assertIn("If the intent is fuzzy", text)
 
@@ -247,8 +248,9 @@ class TermKeeperTest(unittest.TestCase):
 
 class PokeHolesWithTermsTest(unittest.TestCase):
     def test_runs_both_skills(self):
+        """Given a combined session, when the two skills are applied, then their shared stop rule preserves the goal question."""
         text = read(COMBO / "SKILL.md")
-        for phrase in ("`poke-holes`", "`term-keeper`", "the stricter one wins", "$intent-interview"):
+        for phrase in ("`poke-holes`", "`term-keeper`", "the stricter one wins", "Ask what outcome the user wants"):
             self.assertIn(phrase, text)
 
     def test_ui_metadata_blocks_implicit_invocation(self):

@@ -1,6 +1,6 @@
 ---
 name: poke-holes
-description: Stress-test a plan that is already clear. Find the decisions it leaves open, order them by what depends on what, and settle them with the user one question at a time, each with a recommended answer, its evidence, and what it gives up. Use when the user says "grill me", "poke holes in this", "stress-test this plan", or "what am I missing", or before building from a plan that still has open choices. Korean triggers "계획 검증해", "구멍 찾아줘", "질문으로 털어봐", "그릴해". For a fuzzy request whose intent is not yet clear, use intent-interview.
+description: Stress-test a plan that is already clear. Find the decisions it leaves open, order them by what depends on what, and settle them with the user one question at a time, each with a recommended answer, its evidence, and what it gives up. Use when the user says "grill me", "poke holes in this", "stress-test this plan", or "what am I missing", or before building from a plan that still has open choices. Korean triggers "계획 검증해", "구멍 찾아줘", "질문으로 털어봐", "그릴해". For a fuzzy request whose intent is not yet clear, ask what outcome the user wants.
 ---
 
 # Poke Holes
@@ -19,7 +19,7 @@ A plan that goes straight to building fails in three ways:
 
 Read the plan, the conversation, the repository instructions, and the code the plan touches. Sort what you learn into **confirmed facts**, **inferences**, and **unknowns**. Never ask the user for a fact you can look up. When a lookup is slow, keep asking the questions that do not depend on it.
 
-Check the stage before the first question. This skill recommends an answer on every question, which is right only after the intent is confirmed. On a question about what the user wants, a recommendation pulls the answer and hides the intent. **If the intent is fuzzy** (no stated purpose, "something like…", options that keep getting rejected), stop and use `$intent-interview` from robfold/intent-interview.
+Check the stage before the first question. This skill recommends an answer on every question, which is right only after the intent is confirmed. On a question about what the user wants, a recommendation pulls the answer and hides the intent. **If the intent is fuzzy** (no stated purpose, "something like…", options that keep getting rejected), pause and ask what outcome the user wants without suggesting an answer.
 
 ### 2. Map the decision tree
 

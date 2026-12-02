@@ -40,7 +40,7 @@ Read back three things: the decision list (**user**, **range**, **open**), the g
 
 - **Every rule of both skills holds.** When they conflict, the stricter one wins.
 - **No code renames during the session.** List them and let the user decide.
-- **A fuzzy intent stops the session.** Switch to `$intent-interview` from robfold/intent-interview.
+- **A fuzzy intent stops the session.** Ask what outcome the user wants before recommending an answer.
 - **The session settles decisions and language. It approves nothing else.** Building, commits, deploys, and messages keep their own approvals.
 
 ## Sources
